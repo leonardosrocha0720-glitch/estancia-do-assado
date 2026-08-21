@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estância do Assado — Cardápio</title>
+<meta name="description" content="Casa de carnes assadas. Costela bovina, costela de porco pururuca, frango assado e alcatra no tempero de igreja. Pedidos de sexta a domingo, retirada domingo a partir das 11:30.">
+<meta name="theme-color" content="#F0EAE0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C0A03" media="(prefers-color-scheme: dark)">
+
+<!-- ============================================================
+     OPEN GRAPH — [EDITAR] troque a URL do site e a og:image
+     og:image ideal: 1200x630px, hospedada no próprio repo
+     (ex.: /og.jpg) ou uma URL absoluta
+     ============================================================ -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Estância do Assado">
+<meta property="og:title" content="Estância do Assado — Cardápio">
+<meta property="og:description" content="Seu almoço de domingo está aqui. Carnes assadas no capricho. Pedidos de sexta a domingo, retirada a partir das 11:30.">
+<meta property="og:url" content="https://estancia-do-assado.vercel.app/"><!-- [EDITAR] URL final -->
+<meta property="og:image" content="https://estancia-do-assado.vercel.app/og.jpg"><!-- [EDITAR] imagem 1200x630 -->
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Carnes assadas da Estância do Assado">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Estância do Assado — Cardápio">
+<meta name="twitter:description" content="Seu almoço de domingo está aqui. Carnes assadas no capricho.">
+<meta name="twitter:image" content="https://estancia-do-assado.vercel.app/og.jpg"><!-- [EDITAR] -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   1. TOKENS
+   ============================================================ */
+:root{
+  /* identidade */
+  --cream:#F0EAE0;
+  --brown-deep:#3C1A08;
+  --brown-mid:#6B3520;
+  --brown-light:#A0622A;
+  --parchment:#FAF6F0;
+
+  /* semânticos (light) */
+  --bg:var(--cream);
+  --surface:var(--parchment);
+  --text:var(--brown-deep);
+  --text-soft:var(--brown-mid);
+  --accent:var(--brown-light);
+  --line:rgba(60,26,8,.16);
+  --line-strong:rgba(60,26,8,.32);
+  --shadow:0 1px 0 rgba(60,26,8,.06), 0 10px 24px -18px rgba(60,26,8,.45);
+  --shadow-lift:0 2px 0 rgba(60,26,8,.07), 0 22px 40px -24px rgba(60,26,8,.5);
+  --glare:rgba(255,255,255,.55);
+  --header-bg:rgba(240,234,224,.82);
+
+  --wa:#1F7A4D;              /* verde WhatsApp em tom rústico */
+  --wa-ink:#FAF6F0;
+
+  --maxw:1080px;
+  --ease-rule:cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-soft:cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---- DARK MODE ---- */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1C0A03;
+    --surface:#2A1206;
+    --text:#F0EAE0;
+    --text-soft:#D8BFA6;
+    --accent:#C98B4B;
+    --line:rgba(240,234,224,.16);
+    --line-strong:rgba(240,234,224,.3);
+    --shadow:0 1px 0 rgba(0,0,0,.4), 0 12px 26px -18px rgba(0,0,0,.9);
+    --shadow-lift:0 2px 0 rgba(0,0,0,.5), 0 26px 46px -24px rgba(0,0,0,1);
+    --glare:rgba(255,225,190,.18);
+    --header-bg:rgba(28,10,3,.8);
+    --wa:#2E8F5E;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  /* espaço pro CTA fixo no rodapé (iOS safe-area incluída) */
+  padding-bottom:calc(74px + env(safe-area-inset-bottom));
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:700;margin:0;line-height:1.08}
+:focus-visible{outline:2px dashed var(--accent);outline-offset:4px;border-radius:2px}
+
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+/* ============================================================
+   2. HEADER FIXO
+   ============================================================ */
+.site-header{
+  position:fixed;inset:0 0 auto 0;z-index:60;
+  padding:20px 0;
+  transition:padding .32s var(--ease-soft), background-color .32s ease, box-shadow .32s ease, border-color .32s ease;
+  border-bottom:1px solid transparent;
+  background:transparent;
+}
+.site-header.scrolled{
+  padding:9px 0;
+  background:var(--header-bg);
+  -webkit-backdrop-filter:blur(8px) saturate(1.15);
+  backdrop-filter:blur(8px) saturate(1.15);
+  border-bottom-color:var(--line);
+  box-shadow:0 8px 20px -20px rgba(0,0,0,.7);
+}
+.brand{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+
+/* LOGO — a altura entra na mesma transição do encolhimento do header */
+.brand-logo{
+  height:44px;width:auto;                 /* mobile: máx. 44px */
+  transition:height .32s var(--ease-soft);
+}
+.site-header.scrolled .brand-logo{height:34px}
+@media (min-width:760px){
+  .brand-logo{height:56px}                /* desktop: máx. 56px */
+  .site-header.scrolled .brand-logo{height:42px}
+}
+/* [EDITAR] se a logo for escura e sumir no dark mode, descomente:
+@media (prefers-color-scheme: dark){
+  .brand-logo,.foot-logo{filter:invert(1) hue-rotate(180deg)}
+} */
+
+/* ============================================================
+   3. HERO — 3 CAMADAS DE PARALAXE
+   ============================================================ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  min-height:100svh;              /* iOS: evita salto da barra de URL */
+  display:grid;place-items:center;
+  overflow:hidden;
+  perspective:1000px;
+  transform-style:preserve-3d;
+  padding:120px 0 80px;
+  isolation:isolate;
+}
+/* camada 1 — textura (20% da velocidade) */
+.layer-bg{
+  position:absolute;left:-5%;top:-15%;width:110%;height:135%;
+  z-index:0;pointer-events:none;
+  opacity:.5;
+  color:var(--brown-mid);
+  will-change:transform;
+}
+@media (prefers-color-scheme: dark){ .layer-bg{opacity:.34;color:var(--accent)} }
+.layer-bg svg{width:100%;height:100%}
+
+/* vinheta suave nas bordas, sem gradiente "tech" */
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  box-shadow:inset 0 0 140px 30px var(--bg);
+}
+
+/* camada 2 — nome gigante (50%) */
+.layer-title{
+  position:relative;z-index:2;
+  text-align:center;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.hero-name{
+  font-size:clamp(48px,15.5vw,150px);
+  font-weight:900;
+  letter-spacing:-.02em;
+  line-height:.92;
+  color:var(--text);
+  margin:0;
+}
+.hero-name .ln{display:block}
+.hero-name .ln-2{color:var(--brown-mid);font-style:italic;font-weight:500}
+@media (prefers-color-scheme: dark){ .hero-name .ln-2{color:var(--accent)} }
+.hero-rule{
+  width:74px;height:2px;background:var(--line-strong);
+  margin:22px auto 0;border-radius:2px;
+}
+
+/* camada 3 — tagline + botão (estática, depois dissolve) */
+.layer-front{
+  position:relative;z-index:3;
+  text-align:center;
+  margin-top:26px;
+  will-change:transform,opacity;
+}
+.hero-kicker{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(21px,5.4vw,30px);
+  font-weight:700;color:var(--text);margin:0 0 8px;
+}
+.hero-sub{
+  margin:0 auto 24px;max-width:34ch;
+  color:var(--text-soft);font-size:15.5px;line-height:1.55;
+}
+.scroll-hint{
+  margin-top:30px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--text-soft);opacity:.75;
+}
+
+/* ============================================================
+   4. BOTÕES
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:"Lato",sans-serif;font-weight:700;font-size:16px;
+  text-decoration:none;cursor:pointer;
+  padding:15px 26px;border-radius:999px;
+  border:1px solid rgba(0,0,0,.14);
+  background:var(--wa);color:var(--wa-ink);
+  transition:transform .18s var(--ease-soft), filter .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:scale(.975)}
+.btn svg{width:20px;height:20px;flex:none;fill:currentColor}
+.btn-ghost{
+  background:transparent;color:var(--text);
+  border:1px solid var(--line-strong);
+}
+
+/* ============================================================
+   5. SEÇÕES + TÍTULO COM CLIP-PATH (efeito régua)
+   ============================================================ */
+.section{padding:52px 0 8px}
+.section-head{margin-bottom:26px}
+.section-title{
+  font-size:clamp(31px,8.4vw,52px);
+  letter-spacing:-.015em;
+  clip-path:inset(0 100% 0 0);
+  transition:clip-path .7s var(--ease-rule);
+  will-change:clip-path;
+}
+.section-title.in{clip-path:inset(0 0% 0 0)}
+.section-note{
+  margin:9px 0 0;color:var(--text-soft);font-size:14px;
+  letter-spacing:.02em;
+  clip-path:inset(0 100% 0 0);
+  transition:clip-path .7s var(--ease-rule) .12s;
+}
+.section-note.in{clip-path:inset(0 0% 0 0)}
+
+/* ============================================================
+   6. GRID + CARDS (entrada escalonada)
+   ============================================================ */
+.grid{
+  display:grid;grid-template-columns:1fr;gap:14px;
+}
+@media (min-width:760px){
+  .grid{grid-template-columns:1fr 1fr;gap:18px}
+  .section{padding:78px 0 10px}
+}
+
+.card{
+  opacity:0;
+  transform:translateY(30px);                 /* mobile: sobe */
+  transition:opacity .62s ease, transform .62s var(--ease-soft);
+  perspective:600px;                           /* base do tilt 3D */
+}
+.card[data-dir="left"]{transform:translateX(-40px)}
+.card[data-dir="right"]{transform:translateX(40px)}
+.card.in{opacity:1;transform:none}
+
+.card-in{
+  /* sem overflow:hidden — ele achataria o preserve-3d no Safari/Chrome.
+     O brilho é recortado pelo border-radius herdado no ::after. */
+  position:relative;
+  display:flex;align-items:flex-start;gap:16px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:4px;                           /* rústico: canto quase reto */
+  padding:18px 18px 17px;
+  box-shadow:var(--shadow);
+  transform-style:preserve-3d;
+  transition:transform .38s var(--ease-soft), box-shadow .38s ease, border-color .3s ease;
+}
+.card-in.tilting{transition:transform .08s linear, box-shadow .38s ease}
+.card-in.touched{transform:scale(1.03);box-shadow:var(--shadow-lift);border-color:var(--line-strong)}
+@media (hover:hover) and (pointer:fine){
+  .card-in:hover{box-shadow:var(--shadow-lift);border-color:var(--line-strong)}
+}
+/* brilho que segue o cursor/toque — reflexo em madeira envernizada */
+.card-in::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  border-radius:inherit;overflow:hidden;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,0%),
+             var(--glare), transparent 62%);
+  opacity:0;transition:opacity .3s ease;
+}
+.card-in.lit::after{opacity:1}
+
+.card-body{flex:1 1 auto;min-width:0;transform:translateZ(18px)}
+.card-name{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:20px;font-weight:700;color:var(--text);
+  margin:0;line-height:1.18;
+}
+.card-price{
+  flex:none;text-align:right;transform:translateZ(28px);
+  font-weight:700;font-size:17px;color:var(--text);white-space:nowrap;
+}
+.card-price .unit{
+  display:block;font-weight:400;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--text-soft);margin-top:2px;
+}
+/* ============================================================
+   7. CTA STICKY
+   ============================================================ */
+.cta-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:70;
+  transform:translateY(100%);
+  transition:transform .5s var(--ease-soft);
+  background:var(--header-bg);
+  -webkit-backdrop-filter:blur(8px) saturate(1.15);
+  backdrop-filter:blur(8px) saturate(1.15);
+  border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+}
+.cta-bar.show{transform:translateY(0)}
+.cta-inner{
+  max-width:var(--maxw);margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.cta-copy{min-width:0}
+.cta-copy strong{
+  display:block;font-family:"Playfair Display",Georgia,serif;
+  font-size:16px;line-height:1.15;color:var(--text);
+}
+.cta-copy span{font-size:12px;color:var(--text-soft)}
+.cta-bar .btn{padding:13px 22px;animation:pulse 2s var(--ease-soft) infinite;will-change:transform}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@media (max-width:420px){ .cta-copy span{display:none} }
+
+/* ============================================================
+   8. FOOTER
+   ============================================================ */
+.site-footer{
+  margin-top:56px;padding:38px 0 34px;
+  border-top:1px solid var(--line);
+}
+.foot-grid{display:grid;gap:24px}
+@media (min-width:760px){ .foot-grid{grid-template-columns:1.2fr 1fr 1fr} }
+.foot-h{
+  font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--text-soft);font-weight:700;margin:0 0 8px;
+}
+.foot-logo{height:36px;width:auto;opacity:.8;margin:0 0 10px}
+.foot-list{margin:0;padding:0;list-style:none;font-size:15px;color:var(--text-soft);line-height:1.9}
+.foot-list a{text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:1px}
+.foot-list a:hover{color:var(--accent);border-color:var(--accent)}
+.copy{margin-top:28px;font-size:12.5px;color:var(--text-soft);opacity:.8}
+
+/* ============================================================
+   9. PREFERS-REDUCED-MOTION — página estática
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .card{opacity:1 !important;transform:none !important}
+  .section-title,.section-note{clip-path:none !important}
+  .cta-bar{transform:translateY(0)}
+  .layer-bg,.layer-title,.layer-front{transform:none !important;opacity:1 !important}
+  .cta-bar .btn{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header" id="header">
+  <div class="wrap brand">
+    <!-- [EDITAR LOGO] arquivo logo.png na raiz do projeto -->
+    <img class="brand-logo" src="logo.png" alt="Estância do Assado" width="1462" height="1454">
+  </div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="hero">
+
+  <!-- CAMADA 1 — textura de grão de madeira + pontilhado (20% do scroll) -->
+  <div class="layer-bg" id="layerBg" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 1200 900">
+      <defs>
+        <pattern id="grain" width="400" height="150" patternUnits="userSpaceOnUse">
+          <path d="M0 14 C 90 2,150 26,240 14 S 360 2,400 14" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".55"/>
+          <path d="M0 42 C 80 30,170 56,250 42 S 350 30,400 42" fill="none" stroke="currentColor" stroke-width=".8" opacity=".38"/>
+          <path d="M0 74 C 110 62,160 88,255 74 S 340 62,400 74" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".5"/>
+          <path d="M0 104 C 70 94,180 116,260 104 S 355 94,400 104" fill="none" stroke="currentColor" stroke-width=".8" opacity=".34"/>
+          <path d="M0 134 C 100 122,150 146,245 134 S 345 122,400 134" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
+          <ellipse cx="300" cy="74" rx="26" ry="9" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/>
+          <ellipse cx="300" cy="74" rx="13" ry="4.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".28"/>
+        </pattern>
+        <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+          <circle cx="4" cy="4" r="1.1" fill="currentColor" opacity=".28"/>
+          <circle cx="17" cy="15" r="1.1" fill="currentColor" opacity=".18"/>
+        </pattern>
+      </defs>
+      <rect width="1200" height="900" fill="url(#grain)"/>
+      <rect width="1200" height="900" fill="url(#dots)"/>
+    </svg>
+  </div>
+
+  <!-- CAMADA 2 — nome gigante (50% do scroll + rotateX) -->
+  <div class="layer-title" id="layerTitle">
+    <h1 class="hero-name">
+      <span class="ln">Estância</span>
+      <span class="ln ln-2">do Assado</span>
+    </h1>
+    <div class="hero-rule" aria-hidden="true"></div>
+  </div>
+
+  <!-- CAMADA 3 — tagline + botão (estática, depois dissolve) -->
+  <div class="layer-front" id="layerFront">
+    <p class="hero-kicker">Seu almoço de domingo está aqui</p>
+    <p class="hero-sub">Pedidos abertos de sexta a domingo. Retirada no domingo a partir das 11:30</p>
+    <!-- [EDITAR WHATSAPP] troque o número em todos os links wa.me (formato 55 + DDD + número) -->
+    <a class="btn" href="https://wa.me/5542998509859?text=Ol%C3%A1!%20Quero%20fazer%20meu%20pedido%20para%20domingo." target="_blank" rel="noopener" aria-label="Fazer pedido pelo WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.06 24l1.69-6.16a11.87 11.87 0 01-1.6-5.95C.16 5.33 5.5 0 12.06 0a11.8 11.8 0 018.4 3.49 11.75 11.75 0 013.48 8.41c0 6.55-5.34 11.89-11.9 11.89a11.9 11.9 0 01-5.68-1.45L.06 24zm6.6-3.81c1.68 1 3.28 1.6 5.39 1.6 5.45 0 9.9-4.43 9.9-9.89a9.87 9.87 0 00-16.86-7A9.79 9.79 0 002.15 11.9c0 2.2.61 3.85 1.65 5.57l-1 3.65 3.86-1.01zm11.39-5.56c-.08-.12-.27-.19-.56-.34-.29-.15-1.72-.85-1.99-.94-.26-.1-.46-.15-.65.14-.19.29-.74.94-.91 1.13-.17.19-.34.22-.62.07a7.94 7.94 0 01-2.34-1.44 8.72 8.72 0 01-1.62-2.01c-.17-.29-.02-.45.13-.59.13-.13.29-.34.44-.51.14-.17.19-.29.29-.49.1-.19.05-.36-.02-.51-.08-.14-.65-1.57-.89-2.15-.24-.56-.47-.49-.65-.5h-.55c-.19 0-.5.07-.77.36s-1 1-1 2.43 1.03 2.82 1.17 3.02c.14.19 2.03 3.1 4.92 4.35.69.3 1.22.47 1.64.61.69.22 1.32.19 1.81.11.55-.08 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38z"/></svg>
+      Fazer pedido no WhatsApp
+    </a>
+    <p class="scroll-hint">Role para ver o cardápio</p>
+  </div>
+</section>
+
+<main>
+
+  <!-- ============================ CARNES ============================ -->
+  <section class="section" id="carnes" aria-labelledby="t-carnes">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title" id="t-carnes" data-reveal>Carnes</h2>
+        <p class="section-note" data-reveal>Assadas em fogo lento, no ponto certo. Preço por quilo.</p>
+      </div>
+
+      <!-- [EDITAR ITENS E PREÇOS] duplique um <article class="card"> para novos itens.
+           A direção da animação (esquerda/direita) é calculada sozinha pelo JS. -->
+      <div class="grid" data-stagger>
+
+        <article class="card">
+          <div class="card-in">
+            <div class="card-body">
+              <h3 class="card-name">Costela Bovina Assada</h3>
+            </div>
+            <div class="card-price">R$ 89,00<span class="unit">por kg</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-in">
+            <div class="card-body">
+              <h3 class="card-name">Costela de Porco Pururuca</h3>
+            </div>
+            <div class="card-price">R$ 62,00<span class="unit">por kg</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-in">
+            <div class="card-body">
+              <h3 class="card-name">Frango Assado</h3>
+            </div>
+            <div class="card-price">R$ 38,00<span class="unit">por kg</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-in">
+            <div class="card-body">
+              <h3 class="card-name">Alcatra no Tempero de Igreja</h3>
+            </div>
+            <div class="card-price">R$ 75,00<span class="unit">por kg</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <!-- [EDITAR LOGO] mesmo arquivo do header -->
+      <img class="foot-logo" src="logo.png" alt="Estância do Assado" width="1462" height="1454" loading="lazy" decoding="async">
+    </div>
+    <div>
+      <p class="foot-h">Horário</p>
+      <!-- [EDITAR] horários -->
+      <ul class="foot-list">
+        <li>Pedidos: de sexta a domingo</li>
+        <li>Retirada: domingo a partir das 11:30</li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Contato</p>
+      <ul class="foot-list">
+        <!-- [EDITAR WHATSAPP] -->
+        <li><a href="https://wa.me/5542998509859" target="_blank" rel="noopener">WhatsApp (42) 99850-9859</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap"><p class="copy">© <span id="year">2026</span> Estância do Assado. Todos os direitos reservados.</p></div>
+</footer>
+
+<!-- ========================== CTA STICKY ========================== -->
+<div class="cta-bar" id="ctaBar">
+  <div class="cta-inner">
+    <div class="cta-copy">
+      <strong>Seu almoço de domingo aqui</strong>
+      <span>Peça de sexta a domingo</span>
+    </div>
+    <!-- [EDITAR WHATSAPP] -->
+    <a class="btn" href="https://wa.me/5542998509859?text=Ol%C3%A1!%20Quero%20fazer%20meu%20pedido%20para%20domingo." target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.06 24l1.69-6.16a11.87 11.87 0 01-1.6-5.95C.16 5.33 5.5 0 12.06 0a11.8 11.8 0 018.4 3.49 11.75 11.75 0 013.48 8.41c0 6.55-5.34 11.89-11.9 11.89a11.9 11.9 0 01-5.68-1.45L.06 24zm6.6-3.81c1.68 1 3.28 1.6 5.39 1.6 5.45 0 9.9-4.43 9.9-9.89a9.87 9.87 0 00-16.86-7A9.79 9.79 0 002.15 11.9c0 2.2.61 3.85 1.65 5.57l-1 3.65 3.86-1.01zm11.39-5.56c-.08-.12-.27-.19-.56-.34-.29-.15-1.72-.85-1.99-.94-.26-.1-.46-.15-.65.14-.19.29-.74.94-.91 1.13-.17.19-.34.22-.62.07a7.94 7.94 0 01-2.34-1.44 8.72 8.72 0 01-1.62-2.01c-.17-.29-.02-.45.13-.59.13-.13.29-.34.44-.51.14-.17.19-.29.29-.49.1-.19.05-.36-.02-.51-.08-.14-.65-1.57-.89-2.15-.24-.56-.47-.49-.65-.5h-.55c-.19 0-.5.07-.77.36s-1 1-1 2.43 1.03 2.82 1.17 3.02c.14.19 2.03 3.1 4.92 4.35.69.3 1.22.47 1.64.61.69.22 1.32.19 1.81.11.55-.08 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38z"/></svg>
+      Pedir
+    </a>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var fine   = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var wide   = window.matchMedia("(min-width: 760px)");
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* --------------------------------------------------------
+     1. SCROLL: header + paralaxe de 3 camadas + CTA sticky
+     Tudo num único listener, throttled por requestAnimationFrame.
+     -------------------------------------------------------- */
+  var header    = document.getElementById("header");
+  var hero      = document.getElementById("hero");
+  var layerBg   = document.getElementById("layerBg");
+  var layerTit  = document.getElementById("layerTitle");
+  var layerFr   = document.getElementById("layerFront");
+  var ctaBar    = document.getElementById("ctaBar");
+
+  var heroH = hero.offsetHeight;
+  var ticking = false;
+  var lastHeaderState = null;
+  var lastCtaState = null;
+
+  function measure() { heroH = hero.offsetHeight; }
+
+  function render() {
+    ticking = false;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (y < 0) y = 0; // iOS: rubber-band no topo
+
+    /* header encolhe depois de 80px */
+    var scrolled = y > 80;
+    if (scrolled !== lastHeaderState) {
+      header.classList.toggle("scrolled", scrolled);
+      lastHeaderState = scrolled;
+    }
+
+    /* CTA entra quando o hero já passou */
+    var show = y > heroH * 0.7;
+    if (show !== lastCtaState) {
+      ctaBar.classList.toggle("show", show);
+      lastCtaState = show;
+    }
+
+    /* paralaxe só enquanto o hero está visível */
+    if (y <= heroH * 1.25) {
+      var p = heroH > 0 ? y / heroH : 0;         /* 0 → 1 dentro do hero */
+
+      /* camada 1 — 20% da velocidade */
+      layerBg.style.transform = "translate3d(0," + (y * 0.2).toFixed(2) + "px,0)";
+
+      /* camada 2 — 50% + inclina para fora da tela (rotateX) */
+      var rot = Math.min(p * 16, 16);
+      layerTit.style.transform =
+        "translate3d(0," + (y * 0.5).toFixed(2) + "px,0) rotateX(" + rot.toFixed(2) + "deg)";
+
+      /* camada 3 — estática até 18% do hero, depois dissolve */
+      if (p < 0.18) {
+        layerFr.style.transform = "translate3d(0,0,0)";
+        layerFr.style.opacity = "1";
+      } else {
+        var t = Math.min((p - 0.18) / 0.32, 1);   /* 0 → 1 */
+        layerFr.style.transform = "translate3d(0," + (t * 46).toFixed(2) + "px,0)";
+        layerFr.style.opacity = (1 - t).toFixed(3);
+      }
+    }
+  }
+
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(render); }
+  }
+
+  if (!reduce.matches) {
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", function () { measure(); onScroll(); }, { passive: true });
+    window.addEventListener("orientationchange", function () {
+      setTimeout(function () { measure(); onScroll(); }, 250);
+    });
+    window.addEventListener("load", function () { measure(); onScroll(); });
+    measure();
+    render();
+  } else {
+    /* reduced motion: só o header e o CTA, sem paralaxe */
+    window.addEventListener("scroll", function () {
+      var y = window.pageYOffset || 0;
+      header.classList.toggle("scrolled", y > 80);
+    }, { passive: true });
+    ctaBar.classList.add("show");
+  }
+
+  /* --------------------------------------------------------
+     2. DIREÇÃO DA ENTRADA DOS CARDS
+     desktop: coluna esquerda ← / coluna direita →
+     mobile:  todos sobem (padrão do CSS)
+     -------------------------------------------------------- */
+  var grids = Array.prototype.slice.call(document.querySelectorAll("[data-stagger]"));
+  var cards = [];
+  grids.forEach(function (grid) {
+    var items = Array.prototype.slice.call(grid.children);
+    items.forEach(function (card, i) {
+      card.style.transitionDelay = Math.min(i, 6) * 80 + "ms";  /* cascata 0/80/160... */
+      cards.push(card);
+    });
+  });
+
+  function applyDirections() {
+    grids.forEach(function (grid) {
+      Array.prototype.slice.call(grid.children).forEach(function (card, i) {
+        if (card.classList.contains("in")) return;             /* já revelado: não mexe */
+        if (wide.matches) card.setAttribute("data-dir", i % 2 === 0 ? "left" : "right");
+        else card.removeAttribute("data-dir");
+      });
+    });
+  }
+  applyDirections();
+  if (wide.addEventListener) wide.addEventListener("change", applyDirections);
+  else if (wide.addListener) wide.addListener(applyDirections);
+
+  /* --------------------------------------------------------
+     3. INTERSECTION OBSERVER — cards, títulos e separador
+     -------------------------------------------------------- */
+  var targets = cards.concat(Array.prototype.slice.call(document.querySelectorAll("[data-reveal]")));
+
+  if (reduce.matches || !("IntersectionObserver" in window)) {
+    targets.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in");
+        obs.unobserve(entry.target);                            /* anima uma vez só */
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  /* --------------------------------------------------------
+     4. TILT 3D + BRILHO que segue cursor/toque
+     -------------------------------------------------------- */
+  var MAX_TILT = 8;   /* graus */
+  var faces = Array.prototype.slice.call(document.querySelectorAll(".card-in"));
+
+  if (!reduce.matches) {
+    faces.forEach(function (face) {
+      var frame = null;
+
+      function setGlare(x, y, rect) {
+        face.style.setProperty("--mx", ((x - rect.left) / rect.width * 100).toFixed(1) + "%");
+        face.style.setProperty("--my", ((y - rect.top) / rect.height * 100).toFixed(1) + "%");
+      }
+
+      /* --- desktop: mousemove → rotateX / rotateY --- */
+      if (fine.matches) {
+        face.addEventListener("mouseenter", function () {
+          face.style.willChange = "transform";
+          face.classList.add("lit", "tilting");
+        });
+
+        face.addEventListener("mousemove", function (e) {
+          if (frame) return;
+          frame = requestAnimationFrame(function () {
+            frame = null;
+            var r = face.getBoundingClientRect();
+            var px = (e.clientX - r.left) / r.width  - 0.5;    /* -0.5 → 0.5 */
+            var py = (e.clientY - r.top)  / r.height - 0.5;
+            face.style.transform =
+              "rotateX(" + (-py * 2 * MAX_TILT).toFixed(2) + "deg) " +
+              "rotateY(" + ( px * 2 * MAX_TILT).toFixed(2) + "deg) " +
+              "translateZ(6px)";
+            setGlare(e.clientX, e.clientY, r);
+          });
+        }, { passive: true });
+
+        face.addEventListener("mouseleave", function () {
+          if (frame) { cancelAnimationFrame(frame); frame = null; }
+          face.classList.remove("lit", "tilting");
+          face.style.transform = "";
+          face.style.willChange = "";
+        });
+      }
+
+      /* --- mobile: toque → micro scale + brilho no ponto tocado --- */
+      face.addEventListener("touchstart", function (e) {
+        var t = e.touches[0];
+        if (!t) return;
+        setGlare(t.clientX, t.clientY, face.getBoundingClientRect());
+        face.classList.add("touched", "lit");
+      }, { passive: true });
+
+      function releaseTouch() { face.classList.remove("touched", "lit"); }
+      face.addEventListener("touchend", releaseTouch, { passive: true });
+      face.addEventListener("touchcancel", releaseTouch, { passive: true });
+      /* o scroll com o dedo sobre o card não deve deixar o estado preso */
+      face.addEventListener("touchmove", releaseTouch, { passive: true });
+    });
+  }
+})();
+</script>
+</body>
+</html>
